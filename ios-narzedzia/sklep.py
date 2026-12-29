@@ -88,7 +88,7 @@ if "dane" in CO:
     ad = api("GET", f"/v1/appInfos/{IID}/ageRatingDeclaration")["data"]; cur = ad["attributes"]
     # walki szabla i rewolwerem przez cala gre = czesto; reszty w grze nie ma
     a = {k: "NONE" for k in ("alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimulated", "medicalOrTreatmentInformation", "profanityOrCrudeHumor", "sexualContentGraphicAndNudity", "sexualContentOrNudity", "horrorOrFearThemes", "matureOrSuggestiveThemes", "violenceRealistic", "violenceRealisticProlongedGraphicOrSadistic")}
-    a.update({k: False for k in ("gambling", "unrestrictedWebAccess", "lootBox", "messagingAndChat", "userGeneratedContent", "parentalControls", "ageAssurance", "healthOrWellnessTopics", "socialMedia", "socialMediaAgeRestricted")}); a["advertising"] = True
+    a.update({k: False for k in ("gambling", "unrestrictedWebAccess", "lootBox", "messagingAndChat", "userGeneratedContent", "parentalControls", "ageAssurance", "healthOrWellnessTopics", "socialMedia", "socialMediaAgeRestricted", "datingAndRelationships", "sharedLocation")}); a["advertising"] = True
     a = {k: v for k, v in a.items() if k in cur}; U = f"/v1/ageRatingDeclarations/{ad['id']}"
     def age(x): return api("PATCH", U, {"data": {"type": "ageRatingDeclarations", "id": ad["id"], "attributes": x}})
     done = False
@@ -102,7 +102,8 @@ if "dane" in CO:
     rd = api("GET", f"/v1/appStoreVersions/{VID}/appStoreReviewDetail"); a = {"contactEmail": "cubemobilegame@gmail.com", "demoAccountRequired": False, "notes": "Single-player offline pixel RPG. No login, no in-app purchases. Ads by Google AdMob (banner, interstitial, optional rewarded). The game is in English and Polish and follows the device language; it can be changed in Options."}
     if rd.get("data"): r = api("PATCH", f"/v1/appStoreReviewDetails/{rd['data']['id']}", {"data": {"type": "appStoreReviewDetails", "id": rd["data"]["id"], "attributes": a}})
     else: r = api("POST", "/v1/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails", "attributes": a, "relationships": {"appStoreVersion": rel("appStoreVersions", VID)}}})
-    ok("uwagi i e-mail dla recenzenta", r)
+    if r.get("_err") == 409 and "contactFirstName" in r["_body"]: print("DO UZUPELNIENIA przez wlasciciela: imie, nazwisko i telefon do kontaktu dla recenzenta")
+    else: ok("uwagi i e-mail dla recenzenta", r)
     ps = api("GET", f"/v1/apps/{APP}/appPriceSchedule?include=manualPrices")
     if ps.get("included"): print("ok   cena juz ustawiona")
     else:

@@ -7,7 +7,7 @@ on:
     inputs:
       wersja:
         description: 'Numer wersji (np. 1.0.0)'
-        default: '1.0.0'
+        default: '1.0'
 
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 90
     env:
       TEAM_ID: QSZS4P7LQB
-      MARKETING_VERSION: ${{ inputs.wersja || '1.0.0' }}
+      MARKETING_VERSION: ${{ inputs.wersja || '1.0' }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
