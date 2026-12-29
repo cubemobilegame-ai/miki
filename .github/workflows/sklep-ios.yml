@@ -1,0 +1,27 @@
+name: Opisy i zrzuty – App Store
+
+# Uzupelnia strone gry w App Store Connect. Uruchamiane recznie. Niczego nie wysyla do recenzji.
+on:
+  workflow_dispatch:
+    inputs:
+      co:
+        description: 'tekst,dane,zrzuty,build'
+        default: 'tekst,dane,zrzuty'
+permissions:
+  contents: read
+jobs:
+  sklep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      CO: ${{ inputs.co }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Uzupełnij App Store Connect
+        run: |
+          [ -z "$ASC_KEY_P8" ] && { echo "::error::Brak sekretu ASC_KEY_P8"; exit 1; }
+          umask 077; printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/k.p8"
+          python3 -u ios-narzedzia/sklep.py "$RUNNER_TEMP/k.p8" "$CO"
