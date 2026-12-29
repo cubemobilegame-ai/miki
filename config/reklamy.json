@@ -1,7 +1,7 @@
 {
-  "_info": "Mr. Micky and the Wild West: AdMob, konto pub-1846906730699281. Gdy brakuje admob_app_id (numer z tylda ~), gra uzywa testowych reklam Google.",
+  "_info": "Mr. Micky and the Wild West: AdMob, konto pub-1846906730699281.",
   "android": {
-    "admob_app_id": "",
+    "admob_app_id": "ca-app-pub-1846906730699281~8092978828",
     "baner": "ca-app-pub-1846906730699281/9298249286",
     "pelnoekranowa": "ca-app-pub-1846906730699281/4153733813",
     "nagroda": "ca-app-pub-1846906730699281/7769545195"
