@@ -216,7 +216,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       ..setNavigationDelegate(NavigationDelegate(
         onPageFinished: (_) {
           _pageReady = true;
-          _restore();
+          _restore().then((_) => _language());
           _sendLayout();
         },
         onNavigationRequest: (request) {
@@ -255,6 +255,12 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       if (k.startsWith('gra_')) m[k.substring(4)] = p.getString(k) ?? 'null';
     }
     if (m.isNotEmpty) _js('window.MikiApp && MikiApp.restore(${jsonEncode(m)});');
+  }
+
+  /// Gra jest po polsku i po angielsku. Mówimy jej, jaki język ma telefon; wybór gracza w opcjach jest ważniejszy.
+  void _language() {
+    final code = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    _js("window.MikiApp && MikiApp.lang && MikiApp.lang('${code == 'pl' ? 'pl' : 'en'}');");
   }
 
   Future<void> _loadBanner() async {
