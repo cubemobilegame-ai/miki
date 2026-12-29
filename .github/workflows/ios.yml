@@ -8,14 +8,17 @@ on:
       wersja:
         description: 'Numer wersji (np. 1.0.0)'
         default: '1.0'
+      maszyna:
+        description: 'macos-15, macos-26 albo macos-15-intel (gdy brakuje wolnych maszyn)'
+        default: 'macos-15'
 
 permissions:
   contents: read
 
 jobs:
   ios:
-    runs-on: macos-15
-    timeout-minutes: 90
+    runs-on: ${{ inputs.maszyna || 'macos-15' }}
+    timeout-minutes: 120
     env:
       TEAM_ID: QSZS4P7LQB
       MARKETING_VERSION: ${{ inputs.wersja || '1.0' }}
