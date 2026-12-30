@@ -52,6 +52,13 @@ def rel(t, i): return {"data": {"type": t, "id": i}}
 
 app = [x for x in api("GET", f"/v1/apps?filter[bundleId]={BID}").get("data", []) if x["attributes"]["bundleId"] == BID][0]; APP = app["id"]
 print("Aplikacja:", app["attributes"]["name"], "| jezyk glowny:", app["attributes"]["primaryLocale"]); GL = app["attributes"]["primaryLocale"]
+if "notatka" in CO:                        # tylko pole Notes dla recenzenta; danych kontaktowych nie rusza ani nie wypisuje
+    W = api("GET", f"/v1/apps/{APP}/appStoreVersions?filter[platform]=IOS&limit=5").get("data", [])
+    for v in W: print("Wersja:", v["attributes"]["versionString"], v["attributes"]["appStoreState"], v["attributes"].get("appVersionState"))
+    rd = api("GET", f"/v1/appStoreVersions/{W[0]['id']}/appStoreReviewDetail").get("data")
+    if not rd: print("BRAK sekcji kontaktowej"); sys.exit(1)
+    ok("pole Notes", api("PATCH", f"/v1/appStoreReviewDetails/{rd['id']}", {"data": {"type": "appStoreReviewDetails", "id": rd["id"], "attributes": {"notes": (ROOT / "sklep/ios/notatka.txt").read_text().strip()}}}))
+    d = api("GET", f"/v1/builds?filter[app]={APP}&sort=-uploadedDate&limit=1").get("data") or []; print("build:", [x["attributes"]["version"] for x in d]); sys.exit(1 if BLEDY else 0)
 ver = next((v for v in api("GET", f"/v1/apps/{APP}/appStoreVersions?filter[platform]=IOS&limit=20").get("data", []) if v["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY")), None)
 if not ver:
     r = api("POST", "/v1/appStoreVersions", {"data": {"type": "appStoreVersions", "attributes": {"platform": "IOS", "versionString": "1.0.0"}, "relationships": {"app": rel("apps", APP)}}}); ok("nowa wersja", r); ver = r["data"]

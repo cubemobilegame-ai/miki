@@ -1,0 +1,29 @@
+1. SCREEN RECORDING
+A screen recording captured on a physical iPhone is attached to our reply in App Store Connect. It starts with launching the app and shows the typical player flow. The app has no account registration, no login, no user-generated content and no paid content, so these flows do not exist.
+
+2. PURPOSE AND TARGET AUDIENCE
+Mr. Micky & the Wild West RPG is a single-player pixel art role-playing game. The player is Micky, a young cowboy who explores the Wild West, completes quests, fights bandits, rebuilds a family ranch and finally frees his grandfather from the Black Baron. It is made for players aged 12 and up who enjoy retro role-playing and adventure games. It offers a complete, story-driven adventure that is free, can be played offline and in short sessions, and needs no account.
+
+3. HOW TO ACCESS THE MAIN FEATURES
+No login, credentials or sample files are needed.
+- Launch the app and answer the system prompts (ad consent where required, App Tracking Transparency). The game works the same with any answer.
+- On the title screen press the A button, then choose New game and a save slot. The opening story can be skipped with B.
+- D-pad: walk. A: talk, open, attack, confirm. B: hold to run, go back. Red button: shoot (available after Grandpa gives Micky the slingshot).
+- First steps: open the trunk upstairs, go down and talk to Granny, then leave the house and talk to Grandpa outside the saloon. He gives the first mission.
+- The flat buttons at the bottom open the menu: missions, backpack, saving and options (including language: English or Polish).
+- The ranch is through the gate east of the first town and can be visited early in the game.
+
+4. EXTERNAL SERVICES
+- Google AdMob (Google Mobile Ads SDK): banner, interstitial and optional rewarded ads.
+- Google User Messaging Platform: ad consent form where required.
+- Apple App Tracking Transparency prompt.
+There is no backend server, no authentication, no payment processor, no analytics service and no AI service. All game content is included in the app and progress is saved only on the device.
+
+5. REGIONAL DIFFERENCES
+Gameplay and content are the same in all regions. The game is shown in Polish on devices set to Polish and in English on all others. The ad consent form appears only where it is legally required (for example in the EEA and the UK), and the ads served by AdMob may differ by region.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+The app does not operate in a regulated industry. The story, characters, graphics and music were created for this game by Cube Mobile Games. It contains no protected third-party material; the fonts are used under open-source licenses.
+
+7. IN-APP PURCHASE
+The app has no In-App Purchases and no subscriptions. The game is free and supported by ads. In-game coins are earned only by playing or by optionally watching a rewarded ad and cannot be bought with real money.
